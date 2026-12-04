@@ -1,7 +1,7 @@
 {
-  "name": "Wizytówki online dla małych firm | Enterprise",
+  "name": "Opieka nad stronami dla firm | Enterprise",
   "short_name": "Enterprise",
-  "description": "Nowoczesne wizytówki online dla małych firm w całej Polsce. Szybkie, responsywne strony bez abonamentu.",
+  "description": "Opieka, modernizacja i rozwój istniejących stron internetowych dla małych firm.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

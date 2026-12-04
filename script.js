@@ -160,6 +160,35 @@ if (contactForm) {
     });
 }
 
+// 1b. Wybór pakietu -> uzupełnienie wiadomości w formularzu kontaktowym
+document.querySelectorAll('[data-plan]').forEach(a => a.addEventListener('click', () => {
+    const msg = document.querySelector('#contact-form textarea[name="wiadomosc"]');
+    if (msg) msg.value = `Dzień dobry, interesuje mnie pakiet opieki ${a.dataset.plan}. Adres mojej strony: `;
+}));
+
+// 1c. Formularz darmowego audytu
+const auditForm = document.getElementById('audit-form');
+auditForm?.addEventListener('submit', e => {
+    e.preventDefault();
+    const btn = auditForm.querySelector('button');
+    btn.disabled = true;
+    btn.innerText = 'Wysyłanie...';
+    fetch("https://formsubmit.co/ajax/zbyszekszczesny83@gmail.com", {
+        method: "POST",
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(auditForm)))
+    })
+    .then(res => {
+        if (!res.ok) throw new Error();
+        auditForm.innerHTML = '<div class="form-success" style="text-align:center;padding:20px;"><h3 style="color: var(--accent);">✓ Dziękuję!</h3><p>Wyniki audytu wyślę na podany email w ciągu 24 godzin roboczych.</p></div>';
+    })
+    .catch(() => {
+        alert("Błąd wysyłki. Spróbuj ponownie.");
+        btn.disabled = false;
+        btn.innerText = 'Chcę darmowy audyt';
+    });
+});
+
 // 2. Przycisk udostępniania
 document.querySelectorAll('.share-trigger').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -338,17 +367,17 @@ if (faviconLink && !prefersReducedMotion) {
 // 10. Tłumaczenia (PL / EN)
 const translations = {
     pl: {
-        hero_title: "Nowoczesne wizytówki online dla małych firm w całej Polsce",
-        hero_desc: "Prosta i skuteczna strona internetowa, która pomoże Ci zdobywać klientów bez abonamentu i zbędnych kosztów.",
-        hero_btn: "Zamów bezpłatną wycenę",
+        hero_title: "Masz już stronę? Pomogę Ci lepiej ją wykorzystać.",
+        hero_desc: "Modernizuję, aktualizuję i rozwijam strony małych firm. Ty skupiasz się na pracy — ja pomagam zadbać o Twoją obecność w sieci.",
+        hero_btn: "Zamów darmowy audyt strony",
         about_title: "Dlaczego ja?",
-        about_desc: "Programowanie to moja pasja, a nie rzemiosło z biura. Do każdego projektu podchodzę jak do własnego – dbam o detale, których inni mogą nie zauważyć. Jeśli potrzebujesz strony bez zbędnego skomplikowania, za to z \"duszą\" i pełnym wsparciem – dobrze trafiłeś.",
+        about_desc: "Pomagam małym firmom, które mają już stronę, ale brakuje im czasu na jej aktualizację i rozwój. Sprawdzam, co warto poprawić, tłumaczę możliwości prostym językiem i zajmuję się uzgodnionymi zmianami. Nowe strony również wykonuję — jako uzupełnienie oferty.",
         stats_projects: "Zrealizowanych Projektów",
         stats_exp: "Lata Doświadczenia",
         stats_clients: "Zadowolonych Klientów",
         portfolio_title: "Wspieramy i współpracujemy z innymi firmami",
-        contact_title: "Masz pomysł? Zrealizujmy go!",
-        contact_desc: "Napisz do mnie, a wspólnie zastanowimy się, jak najlepiej zaprezentować Twoją ofertę.",
+        contact_title: "Opowiedz mi o swojej stronie",
+        contact_desc: "Napisz, co chcesz poprawić lub z czym masz problem. Sprawdzę stronę i podpowiem możliwe rozwiązania.",
         location: "Lokalizacja",
         remote: "Zdalnie",
         form_name: "Twoje imię",
@@ -358,17 +387,17 @@ const translations = {
         form_btn: "Wyślij wiadomość"
     },
     en: {
-        hero_title: "Modern online business cards for small companies across Poland",
-        hero_desc: "A simple, effective website that helps you win clients without subscriptions or unnecessary costs.",
-        hero_btn: "Get a free quote",
+        hero_title: "Already have a website? Make it work better for your business.",
+        hero_desc: "I update, improve, and maintain small-business websites. Focus on running your business while I help take care of your online presence.",
+        hero_btn: "Get a free website audit",
         about_title: "Why me?",
-        about_desc: "Programming is my passion, not just an office craft. I treat every project like my own – I care about details that others might miss. If you need a website without unnecessary complexity, but with \"soul\" and full support – you've come to the right place.",
+        about_desc: "I help small businesses that already have a website but don't have time to update and improve it. I identify useful changes, explain them in plain language, and take care of the agreed work. New websites are still available as an additional service.",
         stats_projects: "Completed Projects",
         stats_exp: "Years of Experience",
         stats_clients: "Satisfied Clients",
         portfolio_title: "We support and cooperate with other companies",
-        contact_title: "Have an idea? Let's realize it!",
-        contact_desc: "Write to me, and together we will figure out how to best present your offer.",
+        contact_title: "Tell me about your website",
+        contact_desc: "Tell me what you would like to improve or what is not working. I will review your website and suggest possible solutions.",
         location: "Location",
         remote: "Remote",
         form_name: "Your name",
@@ -720,7 +749,7 @@ if (whatsappBtn) {
         const userMessage = messageTextarea ? messageTextarea.value.trim() : '';
         
         const basePhone = '48574322909';
-        let defaultText = 'Dzień dobry, chciałbym zapytać o wycenę i realizację strony internetowej.';
+        let defaultText = 'Dzień dobry, proszę o sprawdzenie mojej strony i wycenę potrzebnych poprawek.';
         
         if (userMessage.length > 0) {
             defaultText = userMessage;

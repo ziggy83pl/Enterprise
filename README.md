@@ -1,17 +1,17 @@
-# MojaPasja - Twoja Strona w Sieci
+# Enterprise - Opieka i rozwój stron internetowych
 
-Strona wizytówka oferująca usługi tworzenia i modernizacji stron internetowych. Projekt skierowany do osób szukających prostych, estetycznych i technicznie dopracowanych rozwiązań w sieci.
+Strona prezentuje usługi opieki, modernizacji i rozwoju istniejących witryn małych firm. Tworzenie nowych stron pozostaje usługą dodatkową.
 
 ## O projekcie
 
-"Nie jestem wielką agencją. Jestem pasjonatem."
-Strona prezentuje ofertę freelancera, który podchodzi do każdego projektu indywidualnie, dbając o detale i "duszę" strony.
+Strona prezentuje ofertę indywidualnego wsparcia dla firm, które mają już stronę, ale nie mają czasu jej aktualizować, poprawiać ani rozwijać.
 
 ## Oferta
 
-*   **Nowa Strona:** Tworzenie lekkich, statycznych stron typu wizytówka.
-*   **Poprawki i Modernizacja:** Odświeżanie wyglądu, dostosowanie do urządzeń mobilnych (RWD).
-*   **Social Media Ready:** Konfiguracja meta tagów (Open Graph) dla atrakcyjnego wyglądu linków na Facebooku.
+*   **Opieka nad stroną:** Aktualizacje treści, drobne poprawki i pomoc techniczna.
+*   **Modernizacja i naprawy:** Odświeżanie wyglądu, poprawa wersji mobilnej i naprawa formularzy.
+*   **Widoczność lokalna:** Usprawnienia podstaw SEO i pomoc z profilem Firmy w Google bez obietnic konkretnych pozycji.
+*   **Nowa strona:** Tworzenie lekkich stron wizytówkowych jako usługa dodatkowa.
 
 ## Standard Techniczny
 

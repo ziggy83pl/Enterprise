@@ -2117,3 +2117,11 @@ footer a:hover {
     border-top-color: rgba(255, 255, 255, 0.08) !important;
     color: #94a3b8 !important;
 }
+
+/* =========================================
+   DARMOWY AUDYT
+   ========================================= */
+.audit-section .audit-form {
+    max-width: 560px;
+    margin: 24px auto 0;
+}

@@ -2125,3 +2125,12 @@ footer a:hover {
     max-width: 560px;
     margin: 24px auto 0;
 }
+.promo-img {
+    display: block;
+    width: 100%;
+    max-width: 720px;
+    height: auto;
+    margin: 28px auto;
+    border-radius: 18px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.2);
+}
